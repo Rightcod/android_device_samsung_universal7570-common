@@ -1,0 +1,71 @@
+allow { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 untrusted_app_34 } ion_device:chr_file { r_file_perms ioctl };
+allowxperm { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 untrusted_app_34 } ion_device:chr_file ioctl { 0x4900-0x49ff };
+allow init metadata_file:dir { create_dir_perms mounton };
+allow init cache_file:dir { create_dir_perms mounton };
+dontaudit wificond same_process_hal_file:file r_file_perms;
+dontaudit gpsd bootanim_system_prop:file r_file_perms;
+allow hal_wifi_default sysfs_wifi:file rw_file_perms;
+allow hal_drm_widevine ion_device:chr_file { rw_file_perms ioctl };
+allowxperm hal_drm_widevine ion_device:chr_file ioctl { 0x4900-0x49ff };
+dontaudit hal_drm_widevine media_data_file:dir search;
+get_prop(surfaceflinger, vendor_hwc_prop)
+allow vendor_init NAD_REFER_block_device:lnk_file setattr;
+type sysfs_sec_tsp_input, fs_type, sysfs_type;
+allow hal_power_default sysfs_sec_tsp_input:file rw_file_perms;
+allow hal_power_default sysfs_sec_touchscreen:file rw_file_perms;
+allow hal_power_default sysfs_touchscreen_writable:file rw_file_perms;
+allow { priv_app_36 } ion_device:chr_file { r_file_perms ioctl };
+allowxperm { priv_app_36 } ion_device:chr_file ioctl { 0x4900-0x49ff };
+
+#v13_avc
+dontaudit apexd sysfs_virtual:file w_file_perms;
+dontaudit netd kmsg_debug_device:chr_file w_file_perms;
+dontaudit hal_camera_default hal_graphics_allocator_service:service_manager find;
+allow hal_audio_default sec_efs_file:dir search;
+allow hal_audio_default sec_efs_file:file r_file_perms;
+
+# v14_avc
+dontaudit kernel device:blk_file rw_file_perms;
+dontaudit vendor_init default_prop:property_service set;
+dontaudit vendor_init radio_prop:property_service set;
+dontaudit vendor_init system_prop:property_service set;
+dontaudit vendor_init default_prop:file r_file_perms;
+dontaudit rild default_prop:file r_file_perms;
+dontaudit priv_app sysfs_virtual:file r_file_perms;
+dontaudit hal_audio_default audio_prop:file r_file_perms;
+dontaudit hal_audio_default audio_prop:property_service set;
+dontaudit secril_config_svc default_prop:property_service set;
+dontaudit tee apk_data_file:dir r_dir_perms;
+
+# v15_avc
+get_prop(rild, clatd_radio_prop)
+dontaudit kernel device:blk_file create;
+dontaudit vendor_init unlabeled:dir search;
+dontaudit system_app sysfs_virtual:dir search;
+
+# v16_avc
+dontaudit system_app { hal_health_default hal_light_default }:binder call;
+
+# v17_avc
+allow netd sysfs_virtual:dir search;
+
+# v18_avc
+dontaudit system_app { hal_power_default hal_usb_default hal_vibrator_default }:binder call;
+
+# v19_avc
+dontaudit system_app halserverdomain:binder call;
+
+# v21_perf
+allow init sysfs_virtual:file rw_file_perms;
+allow vendor_init sysfs_virtual:file rw_file_perms;
+allow vendor_init sysfs_mmc:file rw_file_perms;
+
+# v22_perf
+allow vendor_init sysfs_graphics:file rw_file_perms;
+allow vendor_init sysfs_devices_system_cpu:file rw_file_perms;
+
+# v24_gms_netd_avc
+allow gmscore_app ion_device:chr_file { r_file_perms ioctl };
+allowxperm gmscore_app ion_device:chr_file ioctl { 0x4900-0x49ff };
+allow netd sysfs_virtual:file rw_file_perms;
+dontaudit gmscore_app sysfs_virtual:file r_file_perms;

@@ -1,0 +1,2 @@
+# Legacy FastCharge HIDL policy removed; fast charging is handled by the
+# vendor.lineage.health AIDL service on current Lineage-based releases.

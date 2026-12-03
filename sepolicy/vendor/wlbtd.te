@@ -1,0 +1,13 @@
+# SCSC WLBT / mx140 firmware & coredump daemon
+type wlbtd, domain;
+type wlbtd_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(wlbtd)
+
+allow wlbtd scsc_wifi_device:chr_file rw_file_perms;
+allow wlbtd self:capability { net_admin sys_module };
+allow wlbtd sysfs_wifi:file rw_file_perms;
+allow wlbtd conn_vendor_data_file:dir create_dir_perms;
+allow wlbtd conn_vendor_data_file:file create_file_perms;
+allow wlbtd wifi_vendor_data_file:dir create_dir_perms;
+allow wlbtd wifi_vendor_data_file:file create_file_perms;

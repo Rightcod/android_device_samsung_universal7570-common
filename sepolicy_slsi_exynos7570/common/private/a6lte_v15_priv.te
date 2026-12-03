@@ -1,0 +1,19 @@
+# v15_avc_priv
+dontaudit system_server vendor_default_prop:file read;
+dontaudit adbroot same_process_hal_file:file read;
+dontaudit system_app { tracingproxy_service system_suspend_control_service system_suspend_control_internal_service }:service_manager find;
+
+# v16_avc
+dontaudit isolated_app content_capture_service:service_manager find;
+
+# v19_avc
+dontaudit keystore same_process_hal_file:file { read getattr open };
+
+# v20_avc
+dontaudit coredomain same_process_hal_file:file { read getattr open };
+dontaudit system_app coredomain:binder call;
+
+# v24_avc (USAP FinalizerDaemon)
+dontaudit coredomain zygote:unix_stream_socket getopt;
+allow permissioncontroller_app ion_device:chr_file { r_file_perms ioctl };
+allowxperm permissioncontroller_app ion_device:chr_file ioctl { 0x4900-0x49ff };

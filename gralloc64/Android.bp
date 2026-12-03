@@ -1,0 +1,24 @@
+//
+// Copyright (C) 2026
+// SPDX-License-Identifier: MIT
+//
+
+cc_library_shared {
+    name: "gralloc.exynos7570",
+    vendor: true,
+    soc_specific: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["gralloc_exynos7570_64.c"],
+    shared_libs: [
+        "liblog",
+    ],
+    header_libs: [
+        "libhardware_headers",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wno-unused-parameter",
+    ],
+}

@@ -1,0 +1,18 @@
+# Android fstab file for Exynos 7570 (system-as-root, vendor inside /system/vendor).
+#<src>                  <mnt_point>         <type>    <mnt_flags and options>                               <fs_mgr_flags>
+
+/dev/block/platform/13540000.dwmmc0/by-name/SYSTEM		/system			ext4		ro,errors=panic		wait,first_stage_mount
+/dev/block/platform/13540000.dwmmc0/by-name/CACHE		/cache			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check
+/dev/block/platform/13540000.dwmmc0/by-name/CACHE		/cache			f2fs		noatime,nosuid,nodev,inline_xattr												wait,check
+/dev/block/platform/13540000.dwmmc0/by-name/USERDATA	/data			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check,reservedsize=128M,length=-20480,fileencryption=aes-256-xts:aes-256-cts:v1
+/dev/block/platform/13540000.dwmmc0/by-name/USERDATA	/data			f2fs		noatime,nosuid,nodev,discard,inline_xattr											wait,check,reservedsize=128M,length=-20480,fileencryption=aes-256-xts:aes-256-cts:v1
+/dev/block/platform/13540000.dwmmc0/by-name/EFS			/mnt/vendor/efs	ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check
+/dev/block/platform/13540000.dwmmc0/by-name/CPEFS		/cpefs			ext4		noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic		wait,check,nofail
+/dev/block/platform/13540000.dwmmc0/by-name/MISC		/misc			emmc		defaults								defaults
+
+# VOLD
+/devices/13560000.dwmmc2/mmc_host/mmc*                    auto        auto    defaults    voldmanaged=sdcard:auto
+/devices/13600000.usb/13600000.dwc3/xhci-hcd.2.auto/usb*  auto        auto    defaults    voldmanaged=usb:auto
+
+# ZRAM (1.5 GB LZ4 for 2 GB RAM devices)
+/dev/block/zram0 none swap defaults zramsize=1610612736

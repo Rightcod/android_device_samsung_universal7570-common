@@ -1,0 +1,2 @@
+# allow platform_app vendor_file:file { getattr read };
+allow platform_app ion_device:chr_file r_file_perms;

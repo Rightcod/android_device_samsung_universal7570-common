@@ -1,0 +1,2 @@
+allow shell vendor_file:file { getattr read };
+allow shell ion_device:chr_file rw_file_perms;

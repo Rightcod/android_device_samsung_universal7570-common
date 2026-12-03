@@ -1,0 +1,279 @@
+##########################
+# Devices
+#
+/dev/ion                    u:object_r:ion_device:s0
+/dev/mali[0-9]*              u:object_r:gpu_device:s0
+
+/dev/bcm2079x                u:object_r:nfc_device:s0
+/dev/sec-nfc                 u:object_r:nfc_device:s0
+
+/dev/ttySAC3                 u:object_r:bluetooth_device:s0
+
+/dev/s5p-smem                u:object_r:secmem_device:s0
+
+
+/dev/v4l-subdev[0-9]*        u:object_r:video_device:s0
+/dev/m2m1shot_scaler[0-9]*   u:object_r:video_device:s0
+/dev/media[0-3]*             u:object_r:camera_device:s0
+/dev/m2m1shot_jpeg           u:object_r:camera_device:s0
+
+/dev/__cbd_msg_              u:object_r:mif_device:s0
+/dev/umts.*                  u:object_r:mif_device:s0
+/dev/ehci_power              u:object_r:mif_device:s0
+/dev/mipi-lli/lli_control    u:object_r:mif_device:s0
+
+/dev/ttySAC[0-9]*            u:object_r:bluetooth_device:s0
+#/dev/ttySAC0                 u:object_r:hci_attach_dev:s0
+
+/dev/block/vnswap0           u:object_r:sswap_device:s0
+/dev/block/zram0             u:object_r:swap_block_device:s0
+
+#fingerprint
+/data/biometrics(/.*)?            u:object_r:fingerprintd_data_file:s0
+
+# /dev/block/mmcblk0p0	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p1	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p2    u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p3	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p4	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p5	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p6	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p7	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p8	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p9	u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p20   u:object_r:emmcblk_device:s0
+# /dev/block/mmcblk0p24   u:object_r:emmcblk_device:s0
+
+
+# Blocks
+#/dev/block/platform/13540000.dwmmc0/by-name/EFS u:object_r:efs_block_device:s0
+#/dev/block/platform/13540000.dwmmc0/by-name/CPEFS   u:object_r:sec_efs_file:s0
+#/dev/block/platform/13540000.dwmmc0/by-name/RADIO u:object_r:radio_block_device:s0
+/dev/block/platform/13540000.dwmmc0/by-name/(system|SYSTEM)   u:object_r:system_block_device:s0
+/dev/block/platform/13540000.dwmmc0/by-name/(vendor|VENDOR)   u:object_r:vendor_block_device:s0
+/dev/block/sda9              u:object_r:tombstones_block_device:s0
+/dev/block/sda17             u:object_r:debug_block_device:s0
+/dev/block/sda10             u:object_r:dnt_block_device:s0
+/dev/block/sda16             u:object_r:hidden_block_device:s0
+/dev/block/NAD_REFER         u:object_r:NAD_REFER_block_device:s0
+/dev/block/sda1              u:object_r:bota_block_device:s0
+/dev/block/sda2              u:object_r:bota_block_device:s0
+/dev/block/sda7              u:object_r:ota_block_device:s0
+/dev/block/sda4              u:object_r:param_block_device:s0
+/dev/block/sda13             u:object_r:persdata_block_device:s0
+/dev/block/sda12             u:object_r:steady_block_device:s0
+
+/dev/stune(/.*)?             u:object_r:cgroup:s0
+
+/dev/rfkill                  u:object_r:rfkill_device:s0
+
+/dev/esfp0                   u:object_r:fingerprint_device:s0
+/dev/vfsspi                  u:object_r:fingerprint_device:s0
+
+# TFA98xx amplifier
+/dev/i2c-0                   u:object_r:amplifier_device:s0
+
+# Knox status
+/dev/knox_kap                u:object_r:knox_device:s0
+
+####################################
+# efs files
+/efs/FactoryApp(/.*)?        u:object_r:app_efs_file:s0
+/efs/FactoryApp/baro_delta   u:object_r:baro_delta_factoryapp_efs_file:s0
+/efs/FactoryApp/factorymode  u:object_r:factorymode_factoryapp_efs_file:s0
+/efs/FactoryApp/fdata        u:object_r:radio_factoryapp_efs_file:s0
+/efs/FactoryApp/hist_nv      u:object_r:radio_factoryapp_efs_file:s0
+/efs/FactoryApp/prox_cal     u:object_r:sensor_factoryapp_efs_file:s0
+/efs/FactoryApp/test_nv      u:object_r:radio_factoryapp_efs_file:s0
+
+/efs/drm(/.*)?               u:object_r:drm_efs_file:s0
+/efs/gyro_cal_data           u:object_r:sensor_efs_file:s0
+/efs/h2k\.dat                u:object_r:cpk_efs_file:s0
+/efs/nv_data.bin(.*)         u:object_r:bin_nv_data_efs_file:s0
+/efs/nv.log                  u:object_r:bin_nv_data_efs_file:s0
+/efs/\.nv_core\.bak(.*)      u:object_r:bin_nv_data_efs_file:s0
+/efs/wv\.keys                u:object_r:cpk_efs_file:s0
+/cpefs(/.*)?                 u:object_r:sec_efs_file:s0
+
+####################################
+# data files
+/data/nfc(/.*)?              u:object_r:nfc_data_file:s0
+/data/vendor/nfc(/.*)?       u:object_r:nfc_vendor_data_file:s0
+/data/\.cid\.info                  u:object_r:wifi_data_file:s0
+/data/misc/conn/\.wifiver\.info    u:object_r:wifi_data_file:s0
+
+# radio
+/data/data/com.android.providers.telephony/databases(/.*)?       u:object_r:radio_core_data_file:s0
+/data/data/com.android.providers.telephony/shared_prefs(/.*)?    u:object_r:radio_core_data_file:s0
+
+# gps
+/data/system/gps(/.*)?       u:object_r:gps_data_file:s0
+/data/gps/ctrlpipe                                   u:object_r:gps_data_file:s0
+/data/gps/\.gpslogd\.pipe                            u:object_r:gps_data_file:s0
+/data/gps/nmeapipe                                   u:object_r:gps_data_file:s0
+/dev/gnss_ipc	                                     u:object_r:gps_device:s0
+
+# cas
+/data/\.cas(/.*)?                 u:object_r:cas_data_file:s0
+
+# camera
+/data/camera/ISP_CV          u:object_r:camera_data_file:s0
+/sys/class/camera(/.*)?                      u:object_r:sysfs_camera:s0
+
+# vendor
+
+/data/vendor/camera(/.*)?                    u:object_r:camera_vendor_data_file:s0
+/data/vendor/media(/.*)?                     u:object_r:media_vendor_data_file:s0
+/data/vendor/mediadrm(/.*)?                  u:object_r:mediadrm_vendor_data_file:s0
+/data/vendor/gk(/.*)?                        u:object_r:gk_vendor_data_file:s0
+/data/camera(/.*)?                           u:object_r:camera_data_file:s0
+
+####################################
+# sysfs files
+#/sys/class/power_supply/battery/music -- u:object_r:sysfs_writable:s0
+#/sys/class/devfreq/exynos5-busfreq-mif(/.*)? -- u:object_r:sysfs_writable:s0
+#/sys/class/lcd(/.*)?         -- u:object_r:sysfs_writable:s0
+
+# battery
+/sys/devices/battery.[0-9]+/power_supply/battery(/.*)?     u:object_r:sysfs_batteryinfo:s0
+
+# bluetooth
+/sys/devices/bluetooth.[0-9]*/rfkill/rfkill0/state  u:object_r:sysfs_bluetooth_writable:s0
+/sys/devices/bluetooth.[0-9]*/rfkill/rfkill0/type   u:object_r:sysfs_bluetooth_writable:s0
+/sys/class/rfkill/rfkill0/state                     u:object_r:sysfs_bluetooth_writable:s0
+/sys/class/rfkill/rfkill0/type                      u:object_r:sysfs_bluetooth_writable:s0
+
+# CP device
+/dev/spi_boot_link              u:object_r:radio_device:s0
+
+# cbd
+/sys/devices/10f24000.mipi-lli/lli_control  u:object_r:sysfs_mipi:s0
+
+# gps
+/sys/class/sec/gps                                  u:object_r:sysfs_gps:s0
+/sys/devices/soc0/machine                           u:object_r:sysfs_gps:s0
+/sys/devices/soc0/revision                          u:object_r:sysfs_gps:s0
+/sys/devices/139c0000.pinctrl/gpio/gpio137/value    u:object_r:sysfs_gps:s0
+
+#fingerprint device
+#/dev/esfp0                   u:object_r:fingerprint_device:s0
+#/dev/vfsspi                  u:object_r:fingerprint_device:s0
+
+#/dev/esfp0 u:object_r:fingerprint_device:s0
+
+# rild
+/sys/devices/virtual/misc/multipdp(/.*)     u:object_r:sysfs_multipdp:s0
+/dev/socket/rild2                           u:object_r:rild_socket:s0
+/dev/socket/rild-debug2                     u:object_r:rild_debug_socket:s0
+
+# mDNIe
+/sys/devices/[0-9]*\.dsim/lcd/panel/mdnie/accessibility       u:object_r:sysfs_mdnie:s0
+/sys/devices/[0-9]*\.dsim/lcd/panel/mdnie/mode                u:object_r:sysfs_mdnie:s0
+/sys/devices/[0-9]*\.dsim/lcd/panel/mdnie/scenario            u:object_r:sysfs_mdnie:s0
+/sys/devices/[0-9]*\.dsim/lcd/panel/mdnie/lux                 u:object_r:sysfs_mdnie:s0
+/sys/devices/[0-9]*\.dsim/lcd/panel/mdnie/sensorRGB           u:object_r:sysfs_mdnie:s0
+
+# Lights
+/sys/devices/virtual/sec/sec_touchkey/brightness        u:object_r:sysfs_light:s0
+/sys/devices/14800000.dsim/backlight/panel(/.*)?        u:object_r:sysfs_light:s0
+/sys/class/leds(/.*)?                                   u:object_r:sysfs_light:s0
+/sys/devices/virtual/sec/led(/.*)?                      u:object_r:sysfs_light:s0
+/sys/class/lcd/panel/power_reduce                       u:object_r:sysfs_light:s0
+/sys/devices/i2c.24/i2c-6/6-0030/leds(/.*)?             u:object_r:sysfs_light:s0
+
+# input
+/sys/devices/i2c@20/i2c-5/5-0020/input/input0(/.*)?         u:object_r:sysfs_input:s0
+/sys/devices/13890000.i2c/i2c-8/8-0050/input/input1(/.*)?   u:object_r:sysfs_input:s0
+/sys/devices/i2c@20/i2c-6/6-0020/input/input0(/.*)?         u:object_r:sysfs_input:s0
+/sys/devices/13890000.i2c/i2c-9/9-0048/input/input1(/.*)?   u:object_r:sysfs_input:s0
+/sys/devices/13890000.i2c/i2c-9/9-0020/input/input1(/.*)?   u:object_r:sysfs_input:s0
+/sys/devices/10610000.hsi2c/i2c-0/0-a004/input/input2(/.*)? u:object_r:sysfs_input:s0
+/sys/devices/10510000.hsi2c/i2c-0/0-a004/input/input2(/.*)? u:object_r:sysfs_input:s0
+/sys/devices/gpio_keys/input/input3(/.*)?                   u:object_r:sysfs_input:s0
+/sys/devices/hall/input/input4(/.*)?                        u:object_r:sysfs_input:s0
+/sys/devices/certify_hall/input/input5(/.*)?                u:object_r:sysfs_input:s0
+
+# mmc
+/sys/devices/platform/[0-9]+\.dwmmc2/mmc_host(/.*)?		u:object_r:sysfs_mmc_host:s0
+/sys/devices/platform/[0-9]+\.dwmmc0/mmc_host(/.*)?		u:object_r:sysfs_mmc_host:s0
+/sys/devices/platform/[0-9]+\.dwmmc1/mmc_host(/.*)?		u:object_r:sysfs_mmc_host:s0
+
+
+/sys/devices/virtual/block/ram[0-9]*\./uevent(/.*)? u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/timed_output/vibrator(/.*)?  u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/thermal/thermal_zone0(/.*)?  u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/thermal/cooling_device0(/.*)? u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/thermal/thermal_zone1(/.*)?  u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/thermal/cooling_device1(/.*)? u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/android_usb/android0(/.*)? u:object_r:sysfs_virtual:s0
+/sys/devices/virtual/camera/flash/rear_torch_flash(/.*)? u:object_r:sysfs_virtual:s0
+
+# virtual
+/sys/devices/virtual/sec                     u:object_r:sysfs_sec_key:s0
+/sys/devices/virtual/sec/sec_key(/.*)? u:object_r:sysfs_sec_key:s0
+/sys/devices/virtual(/.*)?    u:object_r:sysfs_virtual:s0
+
+# fingerprint
+/sys/devices/virtual/fingerprint(/.*)? u:object_r:sysfs_fingerprint:s0
+
+# Wifi
+/sys/module/dhd/parameters/firmware_path            u:object_r:sysfs_wifi:s0
+
+####################################
+# deamons
+#
+
+/(vendor|system/vendor)/bin/modemloader      u:object_r:modemloader_exec:s0
+/(vendor|system/vendor)/bin/wifiloader       u:object_r:wifiloader_exec:s0
+/(vendor|system/vendor)/bin/sswap            u:object_r:sswap_exec:s0
+
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.livedisplay@2\.1-service\.universal7870   u:object_r:hal_lineage_livedisplay_exynos_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.light-service\.samsung u:object_r:hal_light_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.sensors@1\.0-service\.universal7870                u:object_r:hal_sensors_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch\@1\.0-service\.exynos7870                u:object_r:hal_lineage_touch_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.bluetooth@1\.0-service-qti         u:object_r:hal_bluetooth_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.gatekeeper@1\.0-service\.software u:object_r:hal_gatekeeper_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.graphics\.composer@2\.1-service\.universal7870 u:object_r:hal_graphics_composer_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr u:object_r:hal_power_default_exec:s0
+
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@[0-9].[0-9]-service\.a3y17lte    u:object_r:hal_fingerprint_default_exec:s0
+/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@[0-9].[0-9]-service\.j5y17lte    u:object_r:hal_fingerprint_default_exec:s0
+
+# Samsung proprietaries
+/(vendor|system/vendor)/bin/hw/sec\.android\.hardware\.nfc@1\.2-service		                u:object_r:hal_nfc_default_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.samsung\.hardware\.gnss@2\.0-service                 u:object_r:hal_gnss_default_exec:s0
+
+# Widevine key provisioning (a6lte blobs)
+/(vendor|system/vendor)/bin/vendor\.samsung\.hardware\.security\.widevine\.keyprovisioning@1\.0-service u:object_r:hal_wvkprov_default_exec:s0
+/(vendor|system/vendor)/bin/wvkprov                u:object_r:wvkprov_exec:s0
+
+# Samsung SCSC WLAN/BT (mx140)
+/dev/scsc_h4_0                                     u:object_r:bluetooth_device:s0
+/dev/s5n2560udi0                                   u:object_r:bluetooth_device:s0
+/dev/mx_.*                                         u:object_r:scsc_wifi_device:s0
+/dev/scsc_log_collector_0                          u:object_r:scsc_wifi_device:s0
+/dev/mx140_usb_clk_test_0                          u:object_r:scsc_wifi_device:s0
+/sys/module/scsc_wlan/parameters/.*                u:object_r:sysfs_wifi:s0
+/sys/module/scsc_mx/parameters/.*                  u:object_r:sysfs_wifi:s0
+/sys/module/scsc_bt/parameters/.*                  u:object_r:sysfs_bluetooth_writable:s0
+/(vendor|system/vendor)/bin/wlbtd                  u:object_r:wlbtd_exec:s0
+/(vendor|system/vendor)/bin/hw/mfgloader           u:object_r:wifiloader_exec:s0
+
+# Samsung TEEGRIS
+/dev/tzdev                                         u:object_r:tee_device:s0
+/dev/tz_shmem_validator                            u:object_r:tee_device:s0
+/dev/tz_wormhole                                   u:object_r:tee_device:s0
+/dev/tzirs                                         u:object_r:tee_device:s0
+/dev/tuihw                                         u:object_r:tee_device:s0
+/dev/ionfd2phys                                    u:object_r:tee_device:s0
+/(vendor|system/vendor)/bin/tzdaemon               u:object_r:tee_exec:s0
+/(vendor|system/vendor)/bin/proxy_daemon           u:object_r:tee_exec:s0
+
+# 64-bit Mesa/Panfrost (libdrm-kbase) + 64-bit gralloc mapper + 32-bit Mali fallback
+/(vendor|system/vendor)/lib64/egl/lib(EGL|GLESv1_CM|GLESv2)_mesa\.so  u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib64/lib(gallium_dri|glapi|drm)\.so         u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib64/libc\+\+_shared\.so                    u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib64/hw/gralloc\.exynos7570\.so             u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib64/hw/android\.hardware\.graphics\.mapper@2\.0-impl\.so u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib/egl/libGLES_mali\.so                     u:object_r:same_process_hal_file:s0
+/(vendor|system/vendor)/lib/egl/libGLES_mesa\.so                     u:object_r:same_process_hal_file:s0

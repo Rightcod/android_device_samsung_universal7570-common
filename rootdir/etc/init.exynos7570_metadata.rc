@@ -1,0 +1,16 @@
+on post-fs
+    mkdir /cache/metadata 0755 root system
+    mount none /cache/metadata /metadata bind
+    restorecon /metadata
+    mkdir /metadata/aconfig 0775 system system
+    mkdir /metadata/aconfig/maps 0775 system system
+    mkdir /metadata/aconfig/boot 0775 system system
+    mkdir /metadata/aconfig/flags 0775 system system
+    restorecon_recursive /metadata/aconfig
+
+#v13_meta
+on post-fs
+    mkdir /metadata/apex 0700 root system
+    mkdir /metadata/apex/images 0700 root system
+    mkdir /metadata/apex/sessions 0700 root system
+    restorecon_recursive /metadata
