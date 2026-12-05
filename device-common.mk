@@ -172,11 +172,15 @@ PRODUCT_PACKAGES += \
 endif
 
 PRODUCT_PACKAGES += \
-    libion_exynos \
     libstagefright_shim \
     libcamera_metadata_helper \
-    libcsc \
     Aperture
+
+ifneq ($(TARGET_DEVICE_HAS_PREBUILT_GRAPHICS),true)
+PRODUCT_PACKAGES += \
+    libion_exynos \
+    libcsc
+endif
 
 # MobiCore setup (skipped on TEEGRIS-based Exynos 7570 targets)
 ifneq ($(TARGET_DEVICE_HAS_TEEGRIS),true)
@@ -227,8 +231,6 @@ PRODUCT_PACKAGES += \
     gralloc.exynos7570 \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.renderscript@1.0-impl \
-    libhwc2on1adapter \
-    libhwc2onfbadapter \
     libtinyxml \
     libion
 
@@ -238,6 +240,8 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.allocator@2.0-service \
     android.hardware.graphics.composer@2.1-service.universal7870 \
     gralloc.exynos7870 \
+    libhwc2on1adapter \
+    libhwc2onfbadapter \
     hwcomposer.exynos7870
 endif
 
@@ -247,12 +251,10 @@ PRODUCT_PACKAGES += \
     memtrack.exynos7870
 endif
 
-# VNDK prebuilts
-PRODUCT_COPY_FILES += \
-    prebuilts/vndk/v29/arm64/arch-arm64-armv8-a/shared/vndk-core/libprotobuf-cpp-lite.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libprotobuf-cpp-lite-v29.so \
-    prebuilts/vndk/v29/arm64/arch-arm-armv8-a/shared/vndk-core/libprotobuf-cpp-lite.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-lite-v29.so \
-    prebuilts/vndk/v29/arm64/arch-arm64-armv8-a/shared/vndk-core/libprotobuf-cpp-full.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libprotobuf-cpp-full-v29.so \
-    prebuilts/vndk/v29/arm64/arch-arm-armv8-a/shared/vndk-core/libprotobuf-cpp-full.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprotobuf-cpp-full-v29.so
+# VNDK prebuilts (provided via hardware/lineage/compat/vndk/v29)
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-lite-v29 \
+    libprotobuf-cpp-full-v29
 
 # DRM - AIDL for Android 15
 PRODUCT_PACKAGES += \
@@ -441,8 +443,10 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/qwerty2.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/qwerty2.idc
 
 # Shims
+ifneq ($(TARGET_DEVICE_HAS_PREBUILT_CAMERA),true)
 PRODUCT_PACKAGES += \
     libexynoscamera_shim
+endif
 
 # USB - AIDL for Android 15
 PRODUCT_PACKAGES += \
@@ -463,8 +467,10 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss@2.0.vendor
 
 # VNDK
+ifneq ($(TARGET_DEVICE_HAS_PREBUILT_GRAPHICS),true)
 PRODUCT_PACKAGES += \
     libgui_vendor
+endif
 
 # Wifi - macloader removed in LOS 22.2 (A15), no longer exists
 # macloader was providing macloader binary from hardware/samsung/macloader

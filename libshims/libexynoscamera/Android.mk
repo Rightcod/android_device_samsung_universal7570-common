@@ -15,6 +15,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
+ifneq ($(TARGET_DEVICE_HAS_PREBUILT_CAMERA),true)
 include $(CLEAR_VARS)
 LOCAL_SRC_FILES := GraphicBuffer.cpp Fence.cpp
 
@@ -28,3 +29,4 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_PROPRIETARY_MODULE := true
 
 include $(BUILD_SHARED_LIBRARY)
+endif

@@ -18,8 +18,7 @@ cbd_common_include_dirs := \
 # -----------------------------------------------------------------------------
 # cbd binary (cbd_v1.sipc)
 # -----------------------------------------------------------------------------
-# ifeq ($(CBD_V1_SIPC_ENABLED),true)
-
+ifneq ($(TARGET_DEVICE_HAS_PREBUILT_CBD),true)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE := cbd
@@ -54,8 +53,9 @@ LOCAL_SHARED_LIBRARIES := \
 # LOCAL_SHARED_LIBRARIES += libc
 
 include $(BUILD_EXECUTABLE)
+endif
 
-# endif
+# cbd_v1.sipc.enabled / cld_v1.sipc left disabled
 
 # -----------------------------------------------------------------------------
 # cld binary (cld_v1.sipc)
@@ -78,5 +78,7 @@ include $(BUILD_EXECUTABLE)
 #     libcutils
 # 
 # include $(BUILD_EXECUTABLE)
-
+#
 # endif
+#
+# cbd_v1.sipc.enabled / cld_v1.sipc left disabled
