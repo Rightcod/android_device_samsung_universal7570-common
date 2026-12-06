@@ -49,20 +49,13 @@ BOARD_USES_VPP := true
 BOARD_HWC_VERSION := libhwc1
 include hardware/samsung_slsi-linaro/config/BoardConfigCommon.mk
 
-# Architecture (arm64 userspace + 32-bit compat for legacy vendor HIDL services)
+# Architecture (arm64-only)
 TARGET_ARCH := arm64
 TARGET_ARCH_VARIANT := armv8-a
 TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a53
 TARGET_CPU_VARIANT_RUNTIME := cortex-a53
-
-TARGET_2ND_ARCH := arm
-TARGET_2ND_ARCH_VARIANT := armv8-a
-TARGET_2ND_CPU_ABI := armeabi-v7a
-TARGET_2ND_CPU_ABI2 := armeabi
-TARGET_2ND_CPU_VARIANT := cortex-a53
-TARGET_2ND_CPU_VARIANT_RUNTIME := cortex-a53
 
 # Binder
 TARGET_BOARD_SUFFIX := _64
@@ -124,7 +117,11 @@ DEXPREOPT_GENERATE_APEX_IMAGE := true
 
 # Audio
 USE_XML_AUDIO_POLICY_CONF := 1
-AUDIOSERVER_MULTILIB := 32
+$(call soong_config_set_bool,android_hardware_audio,run_64bit,true)
+TARGET_AUDIOHAL_VARIANT := samsung-exynos7870
+BOARD_USE_SPKAMP := true
+BOARD_USE_VNDSECRIL := true
+TARGET_SECRIL_VARIANT := samsung-exynos7870
 
 # Backlight
 BACKLIGHT_PATH := "/sys/class/backlight/panel/brightness"
@@ -188,10 +185,6 @@ BOARD_SEPOLICY_DIRS += $(LOCAL_PATH)/sepolicy/vendor
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
 PRODUCT_FULL_TREBLE_OVERRIDE := true
 BOARD_VNDK_VERSION := current
-
-# Shims
-TARGET_LD_SHIM_LIBS += \
-    /system/bin/mediaserver|/system/lib/libstagefright_shim.so
 
 # Wifi
 BOARD_HAVE_SAMSUNG_WIFI := true

@@ -39,7 +39,7 @@ LOCAL_C_INCLUDES := \
 	external/tinyalsa/include \
 	external/tinycompress/include \
 	hardware/libhardware/include \
-	hardware/samsung/audio \
+	$(LOCAL_PATH)/../audio-hal-samsung-hardware \
 	$(call include-path-for, audio-utils) \
 	$(call include-path-for, audio-route) \
 	$(call include-path-for, audio-effects)
@@ -54,7 +54,6 @@ LOCAL_CFLAGS += -DTFA_MODEL_$(TARGET_BOARD_TFA_MODEL)
 
 LOCAL_MODULE := audio_amplifier.$(TARGET_BOOTLOADER_BOARD_NAME)
 LOCAL_VENDOR_MODULE := true
-LOCAL_MULTILIB := 32
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_MODULE_TAGS := optional
 

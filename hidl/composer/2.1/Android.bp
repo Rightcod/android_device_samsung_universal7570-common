@@ -1,9 +1,32 @@
+cc_library_shared {
+    name: "hwcomposer.universal7570",
+    vendor: true,
+    soc_specific: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["hwc2_exynos7570_64.cpp"],
+    header_libs: [
+        "libhardware_headers",
+        "gralloc_exynos7570_headers",
+    ],
+    shared_libs: [
+        "liblog",
+        "libsync",
+    ],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+}
+
 cc_binary {
     name: "android.hardware.graphics.composer@2.1-service.universal7870",
     defaults: ["hidl_defaults"],
     vendor: true,
     relative_install_path: "hw",
-    compile_multilib: "32",
+    compile_multilib: "64",
     srcs: ["service.cpp"],
     init_rc: ["android.hardware.graphics.composer@2.1-service.universal7870.rc"],
     header_libs: [

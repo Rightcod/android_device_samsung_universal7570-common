@@ -43,12 +43,17 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     sys.use_fifo_ui=1
 
-# Graphics
+# Graphics (64-bit Mesa/Panfrost defaults; legacy Mali props disabled when using OSS arm64-only stack)
+ifeq ($(TARGET_DEVICE_HAS_PREBUILT_GRAPHICS),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.hardware.egl=mali \
     ro.opengles.version=196610 \
     debug.hwc.skip_dma_types=0,2 \
     debug.renderengine.backend=gles
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.renderengine.backend=gles
+endif
     
 # HWUI
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -74,8 +79,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     telephony.lteOnCdmaDevice=0 \
 
 #Treble
+ifneq ($(TARGET_DISABLE_ARM32_MONOLITH_FEATURES),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.media.treble_omx=true
+endif
 
 # sdcardfs
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -86,9 +93,14 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.sf.color_mode=0
 
 # OMX
+ifneq ($(TARGET_DISABLE_ARM32_MONOLITH_FEATURES),true)
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.stagefright.ccodec=1 \
     media.stagefright.legacyencoder=true
+else
+PRODUCT_PROPERTY_OVERRIDES += \
+    debug.stagefright.ccodec=4
+endif
 
 # mediacodec cameraserver race workaround
 PRODUCT_PROPERTY_OVERRIDES += \

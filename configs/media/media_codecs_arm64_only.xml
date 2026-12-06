@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Software Codec2/Google media codecs configuration for arm64-only builds
+     (32-bit OMX.Exynos.* proprietary codecs are omitted). -->
+<MediaCodecs>
+    <Include href="media_codecs_google_video_le.xml" />
+    <Include href="media_codecs_google_audio.xml" />
+    <Include href="media_codecs_google_telephony.xml" />
+</MediaCodecs>

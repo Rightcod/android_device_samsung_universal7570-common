@@ -13,7 +13,6 @@ include $(CLEAR_VARS)
 LOCAL_MODULE := libalsa7870
 LOCAL_MODULE_TAGS := optional
 LOCAL_VENDOR_MODULE := true
-LOCAL_MULTILIB := 32
 
 # Source files
 LOCAL_SRC_FILES := mixer.c pcm.c

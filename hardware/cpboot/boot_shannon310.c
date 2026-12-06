@@ -272,7 +272,7 @@ static int vss_full_dump(struct std_dump_args *args)
 	int dev_fd = args->dev_fd;
 	int log_fd = args->log_fd;
 	unsigned long vss_size, copied = 0;
-	char buf[PAGE_SIZE];
+	char buf[4096];
 	int dump_fd = -1;
 	char path[MAX_PATH_LEN];
 	char suffix[MAX_SUFFIX_LEN];
@@ -343,7 +343,7 @@ static int cplog_full_dump(struct std_dump_args *args)
 	int dev_fd = args->dev_fd;
 	int log_fd = args->log_fd;
 	unsigned long cplog_size, copied = 0;
-	char buf[PAGE_SIZE];
+	char buf[4096];
 	int dump_fd = -1;
 	char path[MAX_PATH_LEN];
 	char suffix[MAX_SUFFIX_LEN];
@@ -414,7 +414,7 @@ static int acpm_full_dump(struct std_dump_args *args)
 	int dev_fd = args->dev_fd;
 	int log_fd = args->log_fd;
 	unsigned long acpm_size, copied = 0;
-	char buf[PAGE_SIZE];
+	char buf[4096];
 	int dump_fd = -1;
 	char path[MAX_PATH_LEN];
 	char suffix[MAX_SUFFIX_LEN];
@@ -485,7 +485,7 @@ static int databuf_full_dump(struct std_dump_args *args)
 	int dev_fd = args->dev_fd;
 	int log_fd = args->log_fd;
 	unsigned long dump_size, copied = 0;
-	char buf[PAGE_SIZE];
+	char buf[4096];
 	int dump_fd = -1;
 	char path[MAX_PATH_LEN];
 	char suffix[MAX_SUFFIX_LEN];
@@ -561,7 +561,7 @@ static int shmem_full_dump(struct std_dump_args *args)
 	int dev_fd = args->dev_fd;
 	int log_fd = args->log_fd;
 	unsigned long shmem_size, copied = 0;
-	char buf[PAGE_SIZE];
+	char buf[4096];
 	int dump_fd = -1;
 	char path[MAX_PATH_LEN];
 	char suffix[MAX_SUFFIX_LEN];

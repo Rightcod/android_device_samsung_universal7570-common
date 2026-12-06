@@ -6,6 +6,7 @@ init_daemon_domain(wlbtd)
 
 allow wlbtd scsc_wifi_device:chr_file rw_file_perms;
 allow wlbtd self:capability { net_admin sys_module };
+allow wlbtd self:netlink_generic_socket create_socket_perms_no_ioctl;
 allow wlbtd sysfs_wifi:file rw_file_perms;
 allow wlbtd conn_vendor_data_file:dir create_dir_perms;
 allow wlbtd conn_vendor_data_file:file create_file_perms;

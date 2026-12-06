@@ -1,0 +1,3 @@
+# Grant clean-room argosd read access to /proc/device-tree/argos
+allow argosd proc_dt_firmware:dir r_dir_perms;
+allow argosd proc_dt_firmware:file r_file_perms;

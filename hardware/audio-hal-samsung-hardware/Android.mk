@@ -51,7 +51,8 @@ LOCAL_C_INCLUDES += \
 	external/tinyalsa/include \
 	external/tinycompress/include \
 	hardware/libhardware/include \
-	device/samsung/universal7870-common/libvndsecril-client \
+	$(LOCAL_PATH)/../../libvndsecril-client \
+	$(LOCAL_PATH)/../../include \
 	$(call include-path-for, audio-utils) \
 	$(call include-path-for, audio-route) \
 	$(call include-path-for, audio-effects)
@@ -69,7 +70,6 @@ LOCAL_CFLAGS += -DFM_RADIO_ENABLED
 endif
 
 LOCAL_MODULE := audio.primary.$(TARGET_BOOTLOADER_BOARD_NAME)
-LOCAL_MULTILIB := 32
 LOCAL_VENDOR_MODULE := true
 LOCAL_MODULE_RELATIVE_PATH := hw
 

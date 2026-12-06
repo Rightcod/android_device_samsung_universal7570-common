@@ -6,7 +6,8 @@ ifeq ($(BOARD_USE_SPKAMP),true)
 ############################## libtfa98xx
 include $(CLEAR_VARS)
 
-LOCAL_C_INCLUDES:= 	$(LOCAL_PATH)/tfa/inc \
+LOCAL_C_INCLUDES:= 	$(LOCAL_PATH) \
+			$(LOCAL_PATH)/tfa/inc \
 			$(LOCAL_PATH)/tfa/linux-user-inc \
 			$(LOCAL_PATH)/tfa/src \
 			$(LOCAL_PATH)/utl/inc \
@@ -54,11 +55,23 @@ LOCAL_SRC_FILES:= 	hal/src/NXP_I2C.c  \
 
 LOCAL_MODULE := libtfa98xx_oss
 LOCAL_VENDOR_MODULE := true
-LOCAL_MULTILIB := 32
 LOCAL_SHARED_LIBRARIES:= libcutils libutils liblog
 LOCAL_MODULE_TAGS := optional
 LOCAL_PRELINK_MODULE := false
-LOCAL_CFLAGS := -D__ANDROID__ -DTFA_DEBUG -DLXSCRIBO -DHAL_SYSFS -DI2C_FORCE -Wno-unreachable-code-loop-increment
+LOCAL_CFLAGS := -D__ANDROID__ -DTFA_DEBUG -DLXSCRIBO -DHAL_SYSFS -DI2C_FORCE \
+	-Wno-unreachable-code-loop-increment \
+	-Wno-deprecated-declarations \
+	-Wno-implicit-enum-enum-cast \
+	-Wno-parentheses-equality \
+	-Wno-logical-not-parentheses \
+	-Wno-self-assign \
+	-Wno-unused-but-set-variable \
+	-Wno-misleading-indentation \
+	-Wno-unused-function \
+	-Wno-unused-variable \
+	-Wno-unused-const-variable \
+	-Wno-unused-parameter \
+	-Wno-sign-compare
 
 ifeq ($(TARGET_BOARD_TFA_MODEL),9890)
     LOCAL_CFLAGS += -DTFA_MODEL_9890

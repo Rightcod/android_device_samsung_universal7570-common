@@ -12,7 +12,6 @@ include $(CLEAR_VARS)
 
 LOCAL_MODULE := libaudior7870
 LOCAL_MODULE_TAGS := optional
-LOCAL_MULTILIB := 32
 LOCAL_VENDOR_MODULE := true
 
 LOCAL_SRC_FILES := audio_route.c

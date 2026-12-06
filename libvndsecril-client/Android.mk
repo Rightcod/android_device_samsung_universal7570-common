@@ -15,7 +15,10 @@ LOCAL_SHARED_LIBRARIES := \
     libhardware_legacy \
     liblog
 
-LOCAL_CFLAGS := 
+LOCAL_C_INCLUDES := $(LOCAL_PATH)/../include
+LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/../include
+
+LOCAL_CFLAGS := -Wno-unused-parameter
 
 ifeq ($(TARGET_BOARD_PLATFORM),exynos4)
 LOCAL_CFLAGS += -DRIL_CALL_AUDIO_PATH_EXTRAVOLUME
@@ -29,7 +32,6 @@ LOCAL_CFLAGS += -DUSES_VND_SECRIL
 endif
 
 LOCAL_MODULE:= libvndsecril-client-oss
-LOCAL_MULTILIB := 32
 LOCAL_PRELINK_MODULE := false
 LOCAL_PROPRIETARY_MODULE := true
 

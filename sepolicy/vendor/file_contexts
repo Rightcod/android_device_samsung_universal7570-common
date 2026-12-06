@@ -257,6 +257,7 @@
 /sys/module/scsc_mx/parameters/.*                  u:object_r:sysfs_wifi:s0
 /sys/module/scsc_bt/parameters/.*                  u:object_r:sysfs_bluetooth_writable:s0
 /(vendor|system/vendor)/bin/wlbtd                  u:object_r:wlbtd_exec:s0
+/(vendor|system/vendor)/bin/argosd                 u:object_r:argosd_exec:s0
 /(vendor|system/vendor)/bin/hw/mfgloader           u:object_r:wifiloader_exec:s0
 
 # Samsung TEEGRIS
