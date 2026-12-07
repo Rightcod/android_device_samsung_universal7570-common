@@ -3,16 +3,16 @@
 #
 
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
-    device/samsung/universal7570-common/sepolicy_slsi_exynos7870/common/public
+    device/samsung/universal7570-common/sepolicy_slsi_exynos7570/common/public
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
-    device/samsung/universal7570-common/sepolicy_slsi_exynos7870/common/private
+    device/samsung/universal7570-common/sepolicy_slsi_exynos7570/common/private
 
 BOARD_VENDOR_SEPOLICY_DIRS += \
-    device/samsung/universal7570-common/sepolicy_slsi_exynos7870/common/vendor
+    device/samsung/universal7570-common/sepolicy_slsi_exynos7570/common/vendor
 
 BOARD_VENDOR_SEPOLICY_DIRS += \
-    device/samsung/universal7570-common/sepolicy_slsi_exynos7870/tee/mobicore/legacy
+    device/samsung/universal7570-common/sepolicy_slsi_exynos7570/tee/mobicore/legacy
 
 BOARD_VENDOR_SEPOLICY_DIRS += \
-    device/samsung/universal7570-common/sepolicy_slsi_exynos7870/tee/mobicore/common
+    device/samsung/universal7570-common/sepolicy_slsi_exynos7570/tee/mobicore/common

@@ -47,7 +47,13 @@ BOARD_USES_DECON_64BIT_ADDRESS := true
 BOARD_HDMI_INCAPABLE := true
 BOARD_USES_VPP := true
 BOARD_HWC_VERSION := libhwc1
+ifneq ($(TARGET_DISABLE_ARM32_MONOLITH_FEATURES),true)
 include hardware/samsung_slsi-linaro/config/BoardConfigCommon.mk
+else
+BOARD_USES_DT := true
+TARGET_RECOVERY_UI_BRIGHTNESS_FILE := /sys/class/backlight/panel/brightness
+TARGET_RECOVERY_UI_MAX_BRIGHTNESS_FILE := /sys/class/backlight/panel/max_brightness
+endif
 
 # Architecture (arm64-only)
 TARGET_ARCH := arm64
@@ -149,7 +155,9 @@ BOARD_USE_WA_ION_BUF_REF := true
 TARGET_ENABLE_MEDIADRM_64 := true
 
 # LIBHWJPEG
+ifneq ($(TARGET_DISABLE_ARM32_MONOLITH_FEATURES),true)
 TARGET_USES_EXYNOS7870_LIBHWJPEG := true
+endif
 
 # Libhwui
 HWUI_COMPILE_FOR_PERF := true

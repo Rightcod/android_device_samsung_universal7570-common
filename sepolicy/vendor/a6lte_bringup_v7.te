@@ -1,5 +1,5 @@
-allow { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 untrusted_app_34 } ion_device:chr_file { r_file_perms ioctl };
-allowxperm { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 untrusted_app_34 } ion_device:chr_file ioctl { 0x4900-0x49ff };
+allow { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 } ion_device:chr_file { r_file_perms ioctl };
+allowxperm { system_server surfaceflinger platform_app priv_app system_app untrusted_app untrusted_app_25 untrusted_app_27 untrusted_app_29 untrusted_app_30 untrusted_app_32 } ion_device:chr_file ioctl { 0x4900-0x49ff };
 allow init metadata_file:dir { create_dir_perms mounton };
 allow init cache_file:dir { create_dir_perms mounton };
 dontaudit wificond same_process_hal_file:file r_file_perms;
@@ -14,8 +14,6 @@ type sysfs_sec_tsp_input, fs_type, sysfs_type;
 allow hal_power_default sysfs_sec_tsp_input:file rw_file_perms;
 allow hal_power_default sysfs_sec_touchscreen:file rw_file_perms;
 allow hal_power_default sysfs_touchscreen_writable:file rw_file_perms;
-allow { priv_app_36 } ion_device:chr_file { r_file_perms ioctl };
-allowxperm { priv_app_36 } ion_device:chr_file ioctl { 0x4900-0x49ff };
 
 #v13_avc
 dontaudit apexd sysfs_virtual:file w_file_perms;

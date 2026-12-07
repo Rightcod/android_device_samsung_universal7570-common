@@ -1,1 +1,2 @@
-Exynos.HWCService     u:object_r:vendor_surfaceflinger_vndservice:s0
+# Defined in sepolicy_slsi_exynos7570/common/vendor/vndservice_contexts
+# Exynos.HWCService     u:object_r:vendor_surfaceflinger_vndservice:s0
