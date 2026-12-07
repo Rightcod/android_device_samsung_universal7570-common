@@ -971,14 +971,8 @@ on fs
     chmod 0660 /dev/radio0
     chown bluetooth bluetooth /sys/devices/bluetooth/lna_en
 
-# ARGOSD network_throughput
+# ARGOSD network_throughput (service argos-daemon defined by hardware/samsung/argosd)
     chown system system /dev/network_throughput
-
-# ARGOSD
-service argos-daemon /vendor/bin/argosd
-    class main
-    user system
-    group system radio
 
 # LPM
 service charger /system/bin/charger
