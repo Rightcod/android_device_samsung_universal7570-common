@@ -6,3 +6,9 @@
 
 soong_namespace {
 }
+
+cc_library_headers {
+    name: "universal7570_dtbh_headers",
+    host_supported: true,
+    export_include_dirs: ["include"],
+}
