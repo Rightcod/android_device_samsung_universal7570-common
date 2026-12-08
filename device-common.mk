@@ -96,11 +96,11 @@ endif
 
 ifeq ($(TARGET_DEVICE_HAS_OSS_AUDIO_HAL),true)
 PRODUCT_PACKAGES += \
-    audio.primary.$(TARGET_BOOTLOADER_BOARD_NAME) \
+    audio.primary.universal7570 \
     libvndsecril-client-oss
 ifeq ($(TARGET_DEVICE_HAS_TFA_AMP),true)
 PRODUCT_PACKAGES += \
-    audio_amplifier.$(TARGET_BOOTLOADER_BOARD_NAME) \
+    audio_amplifier.universal7570 \
     libtfa98xx_oss
 endif
 endif
